@@ -1,0 +1,46 @@
+import qrcode
+
+def generar_qr(url, nombre_archivo="qr_code.png"):
+    """
+    Genera un código QR desde una URL y lo guarda como imagen.
+    
+    Args:
+        url (str): La URL que se convertirá en código QR
+        nombre_archivo (str): Nombre del archivo de salida (default: qr_code.png)
+    """
+    # Crear objeto QR
+    qr = qrcode.QRCode(
+        version=1,  # Controla el tamaño del QR (1 es el más pequeño)
+        error_correction=qrcode.constants.ERROR_CORRECT_L,  # Nivel de corrección de errores
+        box_size=10,  # Tamaño de cada caja en píxeles
+        border=4,  # Grosor del borde (mínimo es 4)
+    )
+    
+    # Agregar datos al QR
+    qr.add_data(url)
+    qr.make(fit=True)
+    
+    # Crear imagen
+    img = qr.make_image(fill_color="black", back_color="white")
+    
+    # Guardar imagen
+    img.save(nombre_archivo)
+    print(f"✓ Código QR generado exitosamente: {nombre_archivo}")
+
+# Ejemplo de uso
+if __name__ == "__main__":
+    # Opción 1: URL hardcodeada
+    url = "https://www.ejemplo.com"
+    generar_qr(url, "mi_qr.png")
+    
+    # Opción 2: Pedir URL al usuario
+    # url_usuario = input("Ingresa la URL: ")
+    # generar_qr(url_usuario, "qr_personalizado.png")
+    
+    # Opción 3: Generar múltiples QR
+    # urls = [
+    #     ("https://google.com", "qr_google.png"),
+    #     ("https://github.com", "qr_github.png"),
+    # ]
+    # for url, nombre in urls:
+    #     generar_qr(url, nombre)
